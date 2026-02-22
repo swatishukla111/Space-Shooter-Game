@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		<title>Space Shooter</title>
+		<link rel="stylesheet" href="css/style.css"> 
+	</head>
+
+	<body>
+		<!-- Updated scoreboard to show hearts for health -->
+		<div id="scoreboard">
+			<span id="health"></span> &emsp; SCORE: 0
+		</div>
+		<div id="gameover"></div>
+
+		<div id="portfolioPopup" class="portfolio-popup">
+		    <div class="portfolio-title" id="portfolioTitle"></div>
+			<div class="portfolio-content" id="portfolioContent"></div>
+		</div>
+		
+		<canvas id="canvas"></canvas>
+
+		<!-- CDN Link to Three.js -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/87/three.js"></script>
+		<script src="https://unpkg.com/three@0.87.0/examples/js/loaders/OBJLoader.js"></script>
+		<script src="https://unpkg.com/three@0.87.0/examples/js/loaders/GLTFLoader.js"></script>
+		
+		<!-- Link all other js files below -->
+		<script src="js/components/Coin.js"></script>
+		<script src="js/placeCoins.js"></script>
+		<script src="js/components/Missile.js"></script>
+		<script src="js/components/Enemy.js"></script>
+		<script src="js/placeEnemies.js"></script>
+		<script src="js/components/Skybox.js"></script>
+		<script src="js/components/Plane.js"></script>
+		<script src="js/checkCollision.js"></script>
+		<script src="js/deleteMissiles.js"></script>
+		<script src="js/SceneManager.js"></script>
+		<script src="js/main.js"></script>
+
+		<!-- Optional: You can use the following to start the health as hearts when the game loads -->
+		<script>
+			// Function to update health display with hearts
+			function updateHealthDisplay(health) {
+				let hearts = "";
+				for (let i = 0; i < health; i++) {
+					hearts += "❤️ "; // Adding heart emoji
+				}
+				document.getElementById('health').innerHTML = hearts;
+			}
+
+			// Initialize with 5 hearts on page load
+			window.onload = function() {
+				updateHealthDisplay(5); // Assuming initial health is 5
+			};
+		</script>
+	</body>
+</html>
